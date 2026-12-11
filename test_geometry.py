@@ -171,20 +171,16 @@ class TriangleTestCase(unittest.TestCase):
         self.assertEqual(triangle.perimeter(0, 0, 0), 0)
 
     def test_zero_side_and_two_unequal_sides(self):
-        with self.assertRaises(ValueError):
-            triangle.perimeter(0, 3, 4)
+        self.assertRaises(ValueError, triangle.perimeter, 0, 3, 4)
 
     def test_first_side_too_long(self):
-        with self.assertRaises(ValueError):
-            triangle.perimeter(4, 1, 2)
+        self.assertRaises(ValueError, triangle.perimeter, 4, 1, 2)
 
     def test_second_side_too_long(self):
-        with self.assertRaises(ValueError):
-            triangle.perimeter(1, 4, 2)
+        self.assertRaises(ValueError, triangle.perimeter, 1, 4, 2)
 
     def test_third_side_too_long(self):
-        with self.assertRaises(ValueError):
-            triangle.perimeter(1, 2, 4)
+        self.assertRaises(ValueError, triangle.perimeter, 1, 2, 4)
 
     def test_just_inside_triangle_inequality(self):
         longest = math.nextafter(5.0, 0.0)
@@ -192,16 +188,14 @@ class TriangleTestCase(unittest.TestCase):
 
     def test_just_outside_triangle_inequality(self):
         longest = math.nextafter(5.0, math.inf)
-        with self.assertRaises(ValueError):
-            triangle.perimeter(2, 3, longest)
+        self.assertRaises(ValueError, triangle.perimeter, 2, 3, longest)
 
     def test_large_integer_perimeter_is_exact(self):
         self.assertEqual(triangle.perimeter(10**16, 10**16, 1), 20_000_000_000_000_001)
 
     def test_integer_side_exceeds_limit_by_one(self):
         side = 10**16
-        with self.assertRaises(ValueError):
-            triangle.perimeter(side, side, 2 * side + 1)
+        self.assertRaises(ValueError, triangle.perimeter, side, side, 2 * side + 1)
 
     def test_short_base_and_long_height(self):
         self.assertAlmostEqual(triangle.area(1e-9, 1e9), 0.5)
@@ -223,8 +217,7 @@ class InvalidLengthTestCase(unittest.TestCase):
                 args = valid_args.copy()
                 args[index] = value
                 with self.subTest(module=function.__module__, function=function.__name__, args=args):
-                    with self.assertRaises(error):
-                        function(*args)
+                    self.assertRaises(error, function, *args)
 
     def test_negative_integer(self):
         self.check_each_argument(-1, ValueError)
@@ -263,9 +256,7 @@ class InvalidLengthTestCase(unittest.TestCase):
         self.check_each_argument(2 + 0j, TypeError)
 
     def test_zero_width_does_not_hide_invalid_height(self):
-        with self.assertRaises(TypeError):
-            rectangle.area(0, "3")
+        self.assertRaises(TypeError, rectangle.area, 0, "3")
 
     def test_zero_height_does_not_hide_invalid_base(self):
-        with self.assertRaises(ValueError):
-            triangle.area(-2, 0)
+        self.assertRaises(ValueError, triangle.area, -2, 0)
